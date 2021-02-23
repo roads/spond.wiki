@@ -1,3 +1,5 @@
+Glove was run on all of the 3 datasets and plots created to verify that things were implemented correctly
+
 ## OpenImage
 
 The co-occurrence matrices generated from OpenImage were generated from the following:
