@@ -36,3 +36,13 @@ For a full run of GloVe, the co-occurrence matrix should be recalculated. This i
    *  Edit the variable names in the `__main__` section of https://github.com/roads/spond/blob/develop/spond/experimental/audioset/readfile.py to reflect the paths to these files. The comments in the code describe what file should go where. 
 * Run the script as follows: `python readfile.py`
 * The co-occurrence matrix will be saved as `co_occurrence_audio_all.pt` in the same directory you ran the script
+
+## Regenerating embeddings
+### Words
+* You will need the code in https://github.com/roads/spond/tree/develop/spond/experimental/glove
+* You will need the `text8` file (or any file of your choice) comprising a dump of cleaned Wikipedia text available from http://mattmahoney.net/dc/text8.zip
+* You will need a configuration JSON file of this format: https://github.com/roads/spond/blob/develop/spond/experimental/glove/wordscfg.json
+    * At the top level of the JSON (https://github.com/roads/spond/blob/develop/spond/experimental/glove/wordscfg.json#L3) , change `plot` to `true` or `false` if you want a generated t-SNE plot of the top 300 items. 
+    * Change the `co_occurrence_file` item (https://github.com/roads/spond/blob/develop/spond/experimental/glove/wordscfg.json#L4) to the path of the `text8` file you downloaded. 
+    * Change the `n_epochs` item (https://github.com/roads/spond/blob/develop/spond/experimental/glove/wordscfg.json#L8) to a number higher than 5. 
+    * Don't change any other items unless you are actually experimenting with different settings for GloVe eg. embedding dimension
