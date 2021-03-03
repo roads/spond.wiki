@@ -46,3 +46,17 @@ For a full run of GloVe, the co-occurrence matrix should be recalculated. This i
     * Change the `co_occurrence_file` item (https://github.com/roads/spond/blob/develop/spond/experimental/glove/wordscfg.json#L4) to the path of the `text8` file you downloaded. 
     * Change the `n_epochs` item (https://github.com/roads/spond/blob/develop/spond/experimental/glove/wordscfg.json#L8) to a number higher than 5. 
     * Don't change any other items unless you are actually experimenting with different settings for GloVe eg. embedding dimension
+* Run the script as `python glove.py wordscfg.json` (replace the JSON file name with whatever your actual file name is)
+* The output embeddings are in `glove_words.pt` 
+
+### OpenImages / AudioSet
+* The procedure for running GloVe on the non-words datasets is the same, just that the default configuration file name is different. 
+* You will need the code in https://github.com/roads/spond/tree/develop/spond/experimental/glove
+* You will need the appropriate co-occurrence.pt file generated using the method described in the previous section
+* You will need a configuration JSON file of this format: https://github.com/roads/spond/blob/develop/spond/experimental/glove/openimagescfg.json (`audiosetcfg.json` for audio)
+    * At the top level of the JSON (https://github.com/roads/spond/blob/develop/spond/experimental/glove/openimagescfg.json#L3) , change `plot` to `true` or `false` if you want a generated t-SNE plot of the top 300 items. 
+    * Change the `co_occurrence_file` item (https://github.com/roads/spond/blob/develop/spond/experimental/glove/openimagescfg.json#L4) to the path of the co-occurrence matrix file you generated. 
+    * Change the `n_epochs` item (https://github.com/roads/spond/blob/develop/spond/experimental/glove/opneimagescfg.json#L8) to a number higher than 5. 
+    * Don't change any other items unless you are actually experimenting with different settings for GloVe eg. embedding dimension
+* Run the script as `python glove.py wordscfg.json` (replace the JSON file name with whatever your actual file name is)
+* The output embeddings are in `glove_words.pt` 
